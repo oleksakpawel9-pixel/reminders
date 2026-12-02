@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2>My Website</h2>
+
+            <nav>
+                <a href="/dashboard">Dashboard</a>
+
+                <a href="/profile">Profile</a>
+
+                <a href="/logout">Logout</a>
+            </nav>
+
+        </aside>
+
+        <!-- MAIN DASHBOARD -->
+        <main class="dashboard-content">
+
+            <!-- HEADER -->
+            <header>
+                <h1>Dashboard</h1>
+
+                <p>Welcome back, {{ username }}!</p>
+            </header>
+
+            <!-- STATISTICS CARDS -->
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <h3>Total Tasks</h3>
+                    <p>{{ shifts|length }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Account</h3>
+                    <p>Active</p>
+                </div>
+
+                <div class="card">
+                    <h3>Welcome</h3>
+                    <p>{{ username }}</p>
+                </div>
+
+            </div>
+
+            <!-- RECENT ACTIVITY -->
+            <section class="activity-section">
+
+                <h2>Your Tasks</h2>
+
+                {% for shift in shifts %}
+
+                    <div class="activity-card">
+
+                        <h3>{{ shift.task }}</h3>
+
+                        <p>Date: {{ shift.date }}</p>
+
+                        <p>Hours: {{ shift.hours }}</p>
+
+                    </div>
+
+                {% else %}
+
+                    <p>You currently have no tasks.</p>
+
+                {% endfor %}
+
+            </section>
+
+            <!-- PROFILE BUTTON -->
+            <a href="/profile">View Profile</a>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

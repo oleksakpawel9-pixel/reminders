@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- REGISTER CONTAINER -->
+    <div class="register-container">
+
+        <h1>Create Account</h1>
+        <p>Register to get started</p>
+
+        <!-- REGISTER FORM -->
+        <form action="{{ url_for('register_person') }}" method="POST">
+
+            <!-- FULL NAME -->
+            <label for="name">Full Name</label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <!-- USERNAME -->
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Choose a username"
+                required
+            >
+
+            <!-- EMAIL -->
+            <label for="email">Email</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter email"
+                required
+            >
+
+            <!-- PASSWORD -->
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create password"
+                required
+            >
+
+            <!-- CONFIRM PASSWORD -->
+            <label for="confirm_password">Confirm Password</label>
+
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Confirm password"
+                required
+            >
+
+            <!-- SUBMIT -->
+            <button type="submit">Register</button>
+
+        </form>
+
+        <!-- LOGIN LINK -->
+        <p>Already have an account?</p>
+
+        <a href="{{ url_for('login_person') }}">
+            Login here
+        </a>
+
+    </div>
+
+</body>
+</html>

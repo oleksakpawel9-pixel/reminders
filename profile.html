@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- PROFILE CONTAINER -->
+    <div class="profile-container">
+
+        <!-- PROFILE HEADER -->
+        <div class="profile-header">
+
+            <!-- PROFILE IMAGE -->
+            <img
+                src="{{ url_for('static', filename='profile.png') }}"
+                alt="Profile picture"
+                class="profile-image"
+            >
+
+            <h1>{{ name }}</h1>
+
+            <p>@{{ username }}</p>
+
+        </div>
+
+        <!-- PROFILE INFORMATION -->
+        <div class="profile-information">
+
+            <h2>Account Information</h2>
+
+            <div class="profile-detail">
+                <strong>Full Name:</strong>
+                <span>{{ name }}</span>
+            </div>
+
+            <div class="profile-detail">
+                <strong>Username:</strong>
+                <span>{{ username }}</span>
+            </div>
+
+            <div class="profile-detail">
+                <strong>Email:</strong>
+                <span>{{ email|default('Not provided') }}</span>
+            </div>
+
+        </div>
+
+        <!-- PROFILE ACTIONS -->
+        <div class="profile-actions">
+
+            <a href="/dashboard">Back to Dashboard</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

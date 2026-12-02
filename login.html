@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- LOGIN CONTAINER -->
+    <div class="login-container">
+
+        <h1>Welcome Back</h1>
+        <p>Login to your account</p>
+
+        <!-- LOGIN FORM -->
+        <form action="{{ url_for('login_person') }}" method="POST">
+
+            <!-- USERNAME -->
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <!-- PASSWORD -->
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <!-- SUBMIT BUTTON -->
+            <button type="submit">Login</button>
+
+        </form>
+
+        <!-- REGISTER LINK -->
+        <p>Don't have an account?</p>
+
+        <a href="{{ url_for('register_person') }}">
+            Create an account
+        </a>
+
+    </div>
+
+</body>
+</html>
