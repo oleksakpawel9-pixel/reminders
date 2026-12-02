@@ -383,3 +383,266 @@ const multiplyArrow = (a, b) => {
 
 // Short arrow function
 const double = number => number * 2;
+
+// =================================
+// 18. APIs
+// =================================
+
+// API = Application Programming Interface
+//
+// Allows different applications to communicate.
+//
+// Example:
+// Your website requests information from a server.
+// The server sends information back to your website.
+
+
+// =================================
+// 19. FETCH API
+// =================================
+
+// fetch() = Sends a request to an API.
+
+// GET REQUEST
+// GET = Retrieves information.
+
+fetch("https://jsonplaceholder.typicode.com/posts/1")
+
+    .then(response => {
+
+        // Check if request was successful
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        // Convert response into JSON
+        return response.json();
+
+    })
+
+    .then(data => {
+
+        // Display received information
+        console.log(data);
+
+    })
+
+    .catch(error => {
+
+        // Handle errors
+        console.error("Error:", error);
+
+    });
+
+
+// =================================
+// 20. ASYNC / AWAIT
+// =================================
+
+// Another way of writing fetch requests.
+// async = Allows function to use await.
+// await = Waits for a promise to finish.
+
+async function getApiData() {
+
+    try {
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/posts/1"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to retrieve data");
+        }
+
+        const data = await response.json();
+
+        console.log(data);
+
+    } catch (error) {
+
+        console.error("Error:", error);
+
+    }
+
+}
+
+
+// =================================
+// 21. DISPLAY API DATA IN HTML
+// =================================
+
+const getApiButton = document.getElementById("getApiButton");
+
+getApiButton.addEventListener("click", async function() {
+
+    const result = document.getElementById("apiResult");
+
+    result.textContent = "Loading...";
+
+    try {
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/posts/1"
+        );
+
+        if (!response.ok) {
+            throw new Error("API request failed");
+        }
+
+        const data = await response.json();
+
+        // Display API information
+        result.innerHTML = `
+            <h3>${data.title}</h3>
+            <p>${data.body}</p>
+        `;
+
+    } catch (error) {
+
+        result.textContent = "Could not load API data.";
+
+        console.error(error);
+
+    }
+
+});
+
+
+// =================================
+// 22. POST REQUEST
+// =================================
+
+// POST = Sends information to an API.
+
+async function sendApiData(username) {
+
+    try {
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/posts",
+            {
+                method: "POST",
+
+                // Tell API we are sending JSON
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                // Convert JavaScript object into JSON
+                body: JSON.stringify({
+                    username: username,
+                    title: "Example post",
+                    body: "Hello from my website"
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to send data");
+        }
+
+        const data = await response.json();
+
+        console.log("Sent successfully:", data);
+
+        return data;
+
+    } catch (error) {
+
+        console.error("POST error:", error);
+
+    }
+
+}
+
+
+// Connect POST button
+const postApiButton = document.getElementById("postApiButton");
+
+postApiButton.addEventListener("click", async function() {
+
+    const username = document.getElementById("apiUsername").value;
+
+    const result = document.getElementById("postResult");
+
+    if (!username.trim()) {
+        result.textContent = "Please enter a username.";
+        return;
+    }
+
+    result.textContent = "Sending...";
+
+    const data = await sendApiData(username);
+
+    if (data) {
+        result.textContent = "Data sent! ID: " + data.id;
+    } else {
+        result.textContent = "Something went wrong.";
+    }
+
+});
+
+
+// =================================
+// 23. JSON
+// =================================
+
+// JSON = JavaScript Object Notation.
+//
+// Used to exchange information between applications.
+
+// Example JSON:
+const exampleData = {
+    "name": "John",
+    "age": 20,
+    "city": "London"
+};
+
+// Access JSON values
+console.log(exampleData.name);
+console.log(exampleData.age);
+
+
+// Convert JavaScript object into JSON string
+const jsonString = JSON.stringify(exampleData);
+
+// Convert JSON string into JavaScript object
+const convertedData = JSON.parse(jsonString);
+
+
+// =================================
+// 24. API HEADERS
+// =================================
+
+// Headers provide additional information
+// about an API request.
+
+const headersExample = {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer YOUR_TOKEN"
+};
+
+
+// =================================
+// 25. API REQUEST METHODS
+// =================================
+
+// GET    = Retrieve data
+// POST   = Create/send data
+// PUT    = Replace existing data
+// PATCH  = Update part of existing data
+// DELETE = Remove data
+
+
+// =================================
+// 26. API STATUS CODES
+// =================================
+
+// 200 = OK / successful
+// 201 = Created
+// 400 = Bad request
+// 401 = Unauthorized
+// 403 = Forbidden
+// 404 = Not found
+// 500 = Internal server error
