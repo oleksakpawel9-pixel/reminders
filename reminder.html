@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- BASIC PAGE SETUP -->
+    <meta charset="UTF-8">
+    <!-- Allows special characters -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes website work on different screen sizes -->
+
+    <title>My Website</title>
+    <!-- Name shown in browser tab -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Connects CSS file -->
+
+    <script src="script.js" defer></script>
+    <!-- Connects JavaScript file. defer waits for HTML to load -->
+</head>
+
+<body>
+
+    <!-- ================================= -->
+    <!-- PAGE STRUCTURE -->
+    <!-- ================================= -->
+
+    <!-- DIV = General container for grouping elements -->
+    <div class="container">
+
+        <!-- HEADER = Top section of a webpage -->
+        <header>
+            <h1>My Website</h1>
+        </header>
+
+        <!-- NAV = Navigation bar -->
+        <nav>
+            <!-- a = Link to another page or website -->
+            <a href="index.html">Home</a>
+
+            <!-- # means link to an element with that ID -->
+            <a href="#about">About</a>
+
+            <!-- Opens another website -->
+            <a href="https://google.com" target="_blank">
+                Google
+            </a>
+        </nav>
+
+        <!-- MAIN = Main content of the page -->
+        <main>
+
+            <!-- SECTION = Groups related content -->
+            <section id="about">
+
+                <h2>About</h2>
+
+                <!-- P = Paragraph -->
+                <p>This is a paragraph.</p>
+
+                <!-- SPAN = Inline container for styling text -->
+                <p>Hello <span class="highlight">World</span></p>
+
+                <!-- STRONG = Important/bold text -->
+                <strong>Important text</strong>
+
+                <!-- EM = Emphasised/italic text -->
+                <em>Emphasised text</em>
+
+                <!-- BR = Line break -->
+                <br>
+
+                <!-- HR = Horizontal divider -->
+                <hr>
+
+            </section>
+
+            <!-- ================================= -->
+            <!-- IMAGES -->
+            <!-- ================================= -->
+
+            <!-- IMG = Displays an image -->
+            <!-- src = Image location -->
+            <!-- alt = Description if image cannot load -->
+
+            <img src="image.png" alt="Example image">
+
+            <!-- ================================= -->
+            <!-- LISTS -->
+            <!-- ================================= -->
+
+            <!-- UL = Unordered list (bullet points) -->
+            <ul>
+                <li>First item</li>
+                <li>Second item</li>
+            </ul>
+
+            <!-- OL = Ordered list (numbered) -->
+            <ol>
+                <li>First step</li>
+                <li>Second step</li>
+            </ol>
+
+            <!-- ================================= -->
+            <!-- BUTTONS -->
+            <!-- ================================= -->
+
+            <!-- BUTTON = Clickable button -->
+            <button type="button" id="myButton">
+                Click me
+            </button>
+
+            <!-- ================================= -->
+            <!-- FORMS -->
+            <!-- ================================= -->
+
+            <!-- FORM = Collects user information -->
+            <form id="myForm">
+
+                <!-- LABEL = Describes an input -->
+                <label for="username">Username:</label>
+
+                <!-- INPUT = User enters information -->
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter username"
+                    required
+                >
+
+                <!-- PASSWORD INPUT -->
+                <input
+                    type="password"
+                    placeholder="Enter password"
+                >
+
+                <!-- EMAIL INPUT -->
+                <input
+                    type="email"
+                    placeholder="Enter email"
+                >
+
+                <!-- NUMBER INPUT -->
+                <input type="number" min="1" max="100">
+
+                <!-- DATE INPUT -->
+                <input type="date">
+
+                <!-- CHECKBOX -->
+                <label>
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <!-- RADIO BUTTONS -->
+                <label>
+                    <input type="radio" name="gender" value="male">
+                    Male
+                </label>
+
+                <label>
+                    <input type="radio" name="gender" value="female">
+                    Female
+                </label>
+
+                <!-- SELECT = Dropdown menu -->
+                <select name="country">
+                    <option value="">Choose country</option>
+                    <option value="uk">UK</option>
+                    <option value="usa">USA</option>
+                </select>
+
+                <!-- TEXTAREA = Larger text input -->
+                <textarea placeholder="Write something..."></textarea>
+
+                <!-- SUBMIT = Sends form data -->
+                <button type="submit">Submit</button>
+
+                <!-- RESET = Resets form -->
+                <button type="reset">Reset</button>
+
+            </form>
+
+            <!-- ================================= -->
+            <!-- TABLES -->
+            <!-- ================================= -->
+
+            <table>
+
+                <!-- TABLE HEADER -->
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                    </tr>
+                </thead>
+
+                <!-- TABLE BODY -->
+                <tbody>
+                    <tr>
+                        <td>John</td>
+                        <td>20</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sarah</td>
+                        <td>22</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <!-- ================================= -->
+            <!-- OTHER USEFUL ELEMENTS -->
+            <!-- ================================= -->
+
+            <!-- ARTICLE = Independent content -->
+            <article>
+                <h2>Article title</h2>
+                <p>Article content.</p>
+            </article>
+
+            <!-- ASIDE = Side content -->
+            <aside>
+                Additional information
+            </aside>
+
+        </main>
+
+        <!-- FOOTER = Bottom of webpage -->
+        <footer>
+            <p>Copyright 2026</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

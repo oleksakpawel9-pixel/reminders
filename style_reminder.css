@@ -1,0 +1,421 @@
+
+/* ================================= */
+/* 1. BASIC CSS */
+/* ================================= */
+
+/*
+    selector {
+        property: value;
+    }
+
+    Example:
+    h1 {
+        color: red;
+    }
+*/
+
+/* Select ALL elements */
+* {
+    box-sizing: border-box;
+    /* Includes padding and border in element width */
+}
+
+/* Select HTML element */
+h1 {
+    color: white;
+    font-size: 32px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Select CLASS (.) */
+.container {
+    background-color: #222;
+}
+
+/* Select ID (#) */
+#about {
+    padding: 20px;
+}
+
+/* Select multiple elements */
+h1, h2, p {
+    color: white;
+}
+
+/* ================================= */
+/* 2. COLOURS AND BACKGROUNDS */
+/* ================================= */
+
+body {
+    background-color: #111;
+    color: white;
+
+    /* Background image */
+    background-image: url("image.png");
+
+    /* Prevent image repeating */
+    background-repeat: no-repeat;
+
+    /* Fill the available area */
+    background-size: cover;
+
+    /* Position image */
+    background-position: center;
+}
+
+/* Opacity controls transparency */
+.container {
+    opacity: 1;
+}
+
+/* ================================= */
+/* 3. WIDTH AND HEIGHT */
+/* ================================= */
+
+.container {
+    width: 80%;
+    height: auto;
+
+    max-width: 1200px;
+    min-height: 300px;
+
+    /* Width relative to screen */
+    width: 100%;
+
+    /* Width relative to parent */
+    width: 50%;
+
+    /* Width relative to viewport */
+    width: 50vw;
+
+    /* Height relative to viewport */
+    min-height: 100vh;
+}
+
+/* ================================= */
+/* 4. MARGIN AND PADDING */
+/* ================================= */
+
+/*
+    MARGIN = Space OUTSIDE an element
+    PADDING = Space INSIDE an element
+*/
+
+.container {
+    margin: 20px;
+    padding: 20px;
+}
+
+/* Individual sides */
+
+.container {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Top/bottom and left/right */
+
+.container {
+    margin: 20px 40px;
+    padding: 10px 20px;
+}
+
+/* Center a fixed-width block horizontally */
+.container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* ================================= */
+/* 5. FLEXBOX */
+/* ================================= */
+
+/*
+    display: flex;
+    Turns an element into a flex container.
+
+    flex-direction: row;
+    Places items horizontally.
+
+    flex-direction: column;
+    Places items vertically.
+*/
+
+.container {
+    display: flex;
+
+    /* Horizontal or vertical */
+    flex-direction: row;
+
+    /* Horizontal alignment on a row */
+    justify-content: center;
+
+    /* Vertical alignment on a row */
+    align-items: center;
+
+    /* Space between items */
+    gap: 20px;
+
+    /* Allows items to move to another row */
+    flex-wrap: wrap;
+}
+
+/*
+    JUSTIFY-CONTENT:
+
+    flex-start     = Start
+    center         = Middle
+    flex-end       = End
+    space-between  = Space between items
+    space-around   = Space around items
+    space-evenly   = Equal spacing
+
+    ALIGN-ITEMS:
+
+    flex-start = Top
+    center     = Middle
+    flex-end   = Bottom
+    stretch    = Stretch items
+*/
+
+/* ================================= */
+/* 6. CSS GRID */
+/* ================================= */
+
+/*
+    GRID = Creates rows and columns.
+*/
+
+.grid-container {
+    display: grid;
+
+    /* 3 equal columns */
+    grid-template-columns: repeat(3, 1fr);
+
+    /* Space between columns and rows */
+    gap: 20px;
+
+    /* Set row sizes */
+    grid-template-rows: auto;
+
+    /* Center grid items */
+    justify-items: center;
+    align-items: center;
+}
+
+/* Two columns */
+.grid-two {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* ================================= */
+/* 7. POSITIONING */
+/* ================================= */
+
+/*
+    static   = Default position
+    relative = Positioned relative to normal location
+    absolute = Positioned relative to nearest positioned parent
+    fixed    = Stays in same screen position
+    sticky   = Sticks while scrolling
+*/
+
+.parent {
+    position: relative;
+}
+
+.child {
+    position: absolute;
+
+    top: 10px;
+    left: 10px;
+
+    z-index: 2;
+}
+
+/* Fixed navigation bar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    z-index: 1000;
+}
+
+/* ================================= */
+/* 8. BORDERS AND RADIUS */
+/* ================================= */
+
+.card {
+    border: 1px solid white;
+
+    /* Rounded corners */
+    border-radius: 12px;
+
+    /* Remove border */
+    border: none;
+}
+
+/* ================================= */
+/* 9. SHADOWS */
+/* ================================= */
+
+.card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/*
+    box-shadow: x y blur colour;
+*/
+
+/* ================================= */
+/* 10. TEXT */
+/* ================================= */
+
+p {
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+
+    font-weight: 400;
+
+    text-align: left;
+
+    line-height: 1.5;
+
+    letter-spacing: 1px;
+}
+
+/* Remove underline from links */
+a {
+    text-decoration: none;
+}
+
+/* ================================= */
+/* 11. HOVER EFFECTS */
+/* ================================= */
+
+button {
+    background-color: white;
+    color: black;
+
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    /* Smooth animation */
+    transition: 0.3s ease;
+}
+
+/* Changes when mouse is over button */
+button:hover {
+    background-color: grey;
+    color: white;
+
+    transform: scale(1.05);
+}
+
+/* ================================= */
+/* 12. TRANSFORM */
+/* ================================= */
+
+.card:hover {
+    transform: translateY(-5px);
+    /* Move up 5px */
+
+    transform: scale(1.05);
+    /* Increase size */
+
+    transform: rotate(5deg);
+    /* Rotate */
+}
+
+/* ================================= */
+/* 13. ANIMATIONS */
+/* ================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.card {
+    animation: fadeIn 1s ease;
+}
+
+/* ================================= */
+/* 14. DISPLAY */
+/* ================================= */
+
+/*
+    block        = Takes full available width
+    inline       = Takes only required width
+    inline-block = Inline but supports width/height
+    flex         = Flexbox layout
+    grid         = Grid layout
+    none         = Hides element
+*/
+
+.hidden {
+    display: none;
+}
+
+/* ================================= */
+/* 15. RESPONSIVE DESIGN */
+/* ================================= */
+
+/*
+    Media queries change CSS depending
+    on screen width.
+
+    Useful for phones and tablets.
+*/
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+}
+
+/* ================================= */
+/* 16. OVERFLOW */
+/* ================================= */
+
+.box {
+    overflow: hidden;
+    /* Hides content outside box */
+
+    overflow: auto;
+    /* Adds scrolling when needed */
+
+    overflow: visible;
+    /* Allows content outside box */
+}
